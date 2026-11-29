@@ -33,6 +33,10 @@ body {
 }
 
 h1 { margin: 0 0 0.25rem; font-size: 1.5rem; }
+h2 { margin: 1.25rem 0 0.75rem; font-size: 1.05rem; }
+#permissions { padding-left: 1.25rem; margin-bottom: 1.5rem; }
+#permissions li { margin-bottom: 0.5rem; }
+dd { overflow-wrap: anywhere; }
 p.sub { margin: 0 0 1.5rem; color: var(--muted); }
 
 label { display: block; margin-bottom: 0.35rem; font-size: 0.9rem; font-weight: 600; }

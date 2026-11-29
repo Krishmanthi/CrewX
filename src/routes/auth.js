@@ -2,22 +2,16 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { JWT_SECRET, TOKEN_TTL, COOKIE_MAX_AGE } = require('../config');
-const { requireAuth } = require('../middleware/auth');
+const { requireAuth, requirePermissions } = require('../middleware/auth');
+
+const users = require('../data/users');
+const { permissionsForRole } = require('../roles');
 
 const router = express.Router();
 
-const users = [
-  {
-    id: 1,
-    email: 'admin@example.com',
-    name: 'Admin',
-    passwordHash: bcrypt.hashSync('password123', 10),
-  },
-];
-
 router.post('/login', async (req, res) => {
   const { email, password } = req.body || {};
-  if (!email || !password) {
+  if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password) {
     return res.status(400).json({ error: 'Enter your email and password.' });
   }
 
@@ -39,7 +33,10 @@ router.post('/login', async (req, res) => {
     secure: process.env.NODE_ENV === 'production',
     maxAge: COOKIE_MAX_AGE,
   });
-  res.json({ message: 'Signed in.' });
+  res.json({ message: 'Signed in.', user: {
+    name: user.name, email: user.email, role: user.role,
+    permissions: permissionsForRole(user.role),
+  } });
 });
 
 router.post('/logout', (req, res) => {
@@ -47,8 +44,9 @@ router.post('/logout', (req, res) => {
   res.json({ message: 'Signed out.' });
 });
 
-router.get('/me', requireAuth, (req, res) => {
-  res.json({ name: req.user.name, email: req.user.email, expiresAt: req.user.exp });
+router.get('/me', requireAuth, requirePermissions('profile.view'), (req, res) => {
+  res.json({ name: req.user.name, email: req.user.email, role: req.user.role,
+    permissions: permissionsForRole(req.user.role), expiresAt: req.user.exp });
 });
 
 module.exports = router;
