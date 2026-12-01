@@ -2,9 +2,10 @@ import { useState, type FormEvent } from 'react';
 
 interface LoginPageProps {
   onForgotPassword?: () => void;
+  onBackToHome?: () => void;
 }
 
-export function LoginPage({ onForgotPassword }: LoginPageProps) {
+export function LoginPage({ onForgotPassword, onBackToHome }: LoginPageProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -319,8 +320,17 @@ export function LoginPage({ onForgotPassword }: LoginPageProps) {
           </form>
 
           {/* Footer */}
-          <footer className="border-t border-white/[0.06] pt-3.5 text-center text-[11px] text-slate-400">
-            Authorized personnel only • CrewX Workforce System
+          <footer className="border-t border-white/[0.06] pt-3.5 flex items-center justify-between text-[11px] text-slate-400">
+            <span>Authorized personnel only • CrewX</span>
+            {onBackToHome && (
+              <button
+                type="button"
+                onClick={onBackToHome}
+                className="text-slate-300 hover:text-white transition cursor-pointer"
+              >
+                ← Back to Home
+              </button>
+            )}
           </footer>
         </section>
       </div>
