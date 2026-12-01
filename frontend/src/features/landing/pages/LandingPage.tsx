@@ -25,7 +25,7 @@ const ROSTER_ENTRIES: RosterEntry[] = [
     role: 'Ops Lead',
     department: 'Operations • Unit A',
     category: 'active',
-    shiftLabel: 'D1 Primary Shift (Mon–Thu)',
+    shiftLabel: 'D1 Primary Shift (Mon-Thu)',
     spanClass: 'col-span-3',
     barTone: 'indigo',
     hours: '40h / 40h',
@@ -38,7 +38,7 @@ const ROSTER_ENTRIES: RosterEntry[] = [
     role: 'Specialist',
     department: 'Technical Services',
     category: 'standby',
-    shiftLabel: 'Standby Coverage (Tue–Thu)',
+    shiftLabel: 'Standby Coverage (Tue-Thu)',
     spanClass: 'col-span-3 col-start-2',
     barTone: 'amber',
     hours: '36h / 40h',
@@ -51,7 +51,7 @@ const ROSTER_ENTRIES: RosterEntry[] = [
     role: 'Coordinator',
     department: 'Regional Dispatch',
     category: 'active',
-    shiftLabel: 'Regional Dispatch (Wed–Fri)',
+    shiftLabel: 'Regional Dispatch (Wed-Fri)',
     spanClass: 'col-span-3 col-start-3',
     barTone: 'emerald',
     hours: '40h / 40h',
@@ -64,7 +64,7 @@ const ROSTER_ENTRIES: RosterEntry[] = [
     role: 'Crew Member',
     department: 'Field Support',
     category: 'standby',
-    shiftLabel: 'Morning Rotation (Mon–Wed)',
+    shiftLabel: 'Morning Rotation (Mon-Wed)',
     spanClass: 'col-span-2',
     barTone: 'indigo',
     hours: '32h / 40h',
@@ -148,7 +148,7 @@ export function LandingPage() {
               onClick={onSignIn}
               className="rounded-lg bg-[#dfc090] px-3.5 py-2 text-xs font-semibold text-[#0b1120] hover:bg-[#e8cca0] transition cursor-pointer"
             >
-              Open Workspace →
+              Open Workspace
             </button>
           </div>
         </div>
@@ -190,13 +190,13 @@ export function LandingPage() {
                 onClick={onSignIn}
                 className="rounded-xl bg-[#dfc090] px-5 py-3 text-sm font-semibold text-[#0b1120] shadow-lg shadow-[#dfc090]/10 hover:bg-[#e8cca0] transition cursor-pointer"
               >
-                Sign In to Workspace →
+                Sign In to Workspace
               </button>
               <a
                 href="#roster"
                 className="rounded-xl border border-white/10 bg-[#111b30] px-5 py-3 text-sm font-medium text-slate-200 hover:border-white/25 hover:text-white transition"
               >
-                Explore Live Roster ↓
+                Explore Live Roster
               </a>
             </div>
 
@@ -706,7 +706,7 @@ export function LandingPage() {
               onClick={onSignIn}
               className="rounded-xl bg-[#dfc090] px-5 py-3 text-sm font-semibold text-[#0b1120] hover:bg-[#e8cca0] transition cursor-pointer"
             >
-              Sign In Now →
+              Sign In Now
             </button>
             <a
               href="#roster"
