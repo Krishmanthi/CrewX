@@ -2,12 +2,10 @@
   "name": "crewx",
   "version": "1.0.0",
   "description": "Smart Crew Scheduling and Workforce Management System",
-  "main": "index.js",
-  "directories": {
-    "doc": "docs"
-  },
+  "main": "src/server.js",
   "scripts": {
-    "dev": "node --watch src/server.js"
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js"
   },
   "repository": {
     "type": "git",
