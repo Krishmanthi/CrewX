@@ -1,29 +1,43 @@
 # CrewX
-Smart Crew Scheduling and Workforce Management System
 
-## Role-based access control
+Smart Crew Scheduling and Workforce Management System.
 
-Permissions follow the project proposal's stakeholder responsibilities and FR2-FR25:
+## Project structure
 
-- **Administrator:** manage user accounts, role permissions, and system configuration.
-- **HR:** create, edit, remove, and assign employee records; update availability; review, approve, and reject leave; view workforce dashboards and reports.
-- **Manager:** generate, assign, adjust, publish, and view schedules; view and update availability; review, approve, and reject leave; view workforce dashboards and reports.
-- **Employee:** view own shifts, submit leave, view own leave history, and receive own notifications.
-- **All roles:** access their own profile/password and search employee records (FR3, FR4, FR8).
+```text
+CrewX/
+├── backend/             # Express server, authentication, and npm package files
+│   └── src/             # Routes, middleware, configuration, and demo data
+├── database/            # Database resources (reserved for future persistence)
+├── docs/                # Project and technical documentation
+├── frontend/
+│   └── public/          # HTML pages and CSS served by the backend
+├── .gitignore
+└── README.md
+```
 
-`src/roles.js` defines explicit permissions. Administrator has no implicit bypass. Roles are read from the server-side user store on every authenticated request; client-supplied roles and JWT role claims do not grant access. `/api/me` returns the current role and permissions. Unknown users and roles fail authentication.
+## Run locally
 
-Use `requireAuth` followed by `requireRoles(...)` or `requirePermissions(...)` on protected APIs. Use `requirePageAuth` for pages. Missing authentication returns 401 (or redirects for pages); insufficient permissions return 403. Multiple required permissions must all be granted.
+Requires Node.js and npm. From the repository root:
 
-These are access rules only: employee, scheduling, leave, reporting, account administration, and profile editing features are not implemented by this change. Their handlers must apply the appropriate permission guard when added. Self-service and `Own` permissions also require handlers to restrict records to the authenticated user's ID; role checks alone do not enforce record ownership.
+```sh
+cd backend
+npm ci
+npm run dev
+```
 
-Demo accounts in the in-memory store:
+Open http://localhost:5001. Use `npm start` to run without file watching.
+From the repository root, you can also use `npm --prefix backend run dev`.
 
-| Email | Role | Password |
-| --- | --- | --- |
-| `admin@example.com` | Administrator | `password123` |
-| `hr@example.com` | HR | `password123` |
-| `manager@example.com` | Manager | `password123` |
-| `employee@example.com` | Employee | `password123` |
+The server accepts `PORT` (default `5001`) and `JWT_SECRET` environment variables.
+Set a private `JWT_SECRET` for deployment; the default is for local development only.
 
-Successful login returns `user.name`, `user.email`, `user.role`, and `user.permissions`. Subsequent requests resolve the role from the server-side account; sending a different role or permissions in the login body does not change access. No additional portals are added.
+Authentication currently uses an in-memory demo user store. See
+[role-based access control](docs/access-control.md) for permissions and demo accounts.
+
+## Components
+
+- [Backend](backend/README.md)
+- [Frontend](frontend/README.md)
+- [Database](database/README.md)
+- [Documentation](docs/README.md)
