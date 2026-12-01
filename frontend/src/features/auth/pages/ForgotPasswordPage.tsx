@@ -1,10 +1,9 @@
 import { useState, type FormEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ROUTES } from '../../../constants/routes';
 
-interface ForgotPasswordPageProps {
-  onBackToLogin: () => void;
-}
-
-export function ForgotPasswordPage({ onBackToLogin }: ForgotPasswordPageProps) {
+export function ForgotPasswordPage() {
+  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [isError, setIsError] = useState(false);
@@ -232,7 +231,7 @@ export function ForgotPasswordPage({ onBackToLogin }: ForgotPasswordPageProps) {
             <div className="text-center pt-1">
               <button
                 type="button"
-                onClick={onBackToLogin}
+                onClick={() => navigate(ROUTES.LOGIN)}
                 className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer"
               >
                 <span aria-hidden="true">←</span>
