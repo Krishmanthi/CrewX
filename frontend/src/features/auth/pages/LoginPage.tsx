@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { authApi } from '../../../lib/api';
 import { ROUTES } from '../../../constants/routes';
 
 export function LoginPage() {
@@ -10,13 +11,25 @@ export function LoginPage() {
   const [rememberDevice, setRememberDevice] = useState(true);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
-  const handleSubmit = (e: FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!email.trim() || !password.trim()) {
+    if (isSubmitting) return;
+    if (!email.trim() || !password) {
       setStatusMessage('Please enter both your work email and password.');
       return;
     }
-    setStatusMessage(`Signing in as ${email.trim()}...`);
+    setIsSubmitting(true);
+    setStatusMessage(null);
+    try {
+      await authApi.login(email.trim(), password, rememberDevice);
+      navigate(ROUTES.DASHBOARD, { replace: true });
+    } catch (err) {
+      setStatusMessage(err instanceof Error ? err.message : 'Unable to sign in.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -177,7 +190,7 @@ export function LoginPage() {
                 <path d="M12 16v-4M12 8h.01" />
               </svg>
               <p className="text-xs leading-relaxed text-slate-300">
-                Your role permissions and assigned schedules will load
+                Your account details and role permissions will load
                 automatically after authentication.
               </p>
             </div>
@@ -295,16 +308,17 @@ export function LoginPage() {
             </label>
 
             {statusMessage && (
-              <div className="rounded-lg border border-[#dfc090]/30 bg-[#dfc090]/10 px-3 py-2 text-xs text-[#f2d9b3]">
+              <div role="alert" className="rounded-lg border border-[#dfc090]/30 bg-[#dfc090]/10 px-3 py-2 text-xs text-[#f2d9b3]">
                 {statusMessage}
               </div>
             )}
 
             <button
               type="submit"
+              disabled={isSubmitting}
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#dfc090] py-2.5 text-sm font-semibold text-[#0b1120] shadow-lg shadow-[#dfc090]/10 hover:bg-[#e8cca0] active:scale-[0.99] transition cursor-pointer"
             >
-              Sign In
+              {isSubmitting ? 'Signing in…' : 'Sign In'}
             </button>
           </form>
 

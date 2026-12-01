@@ -10,7 +10,8 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.use('/api', authRoutes);  // /api/login, /api/logout, /api/me
-app.use(pageRoutes);          // /dashboard
+app.use('/api', (req, res) => res.status(404).json({ error: 'API endpoint not found.' }));
+app.use(pageRoutes);
 
 app.use(express.static(PUBLIC_DIR, { index: 'index.html' }));
 

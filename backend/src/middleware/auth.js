@@ -24,29 +24,6 @@ function requireAuth(req, res, next) {
   next();
 }
 
-function requirePageAuth(req, res, next) {
-  try {
-    authenticate(req);
-  } catch (err) {
-    res.clearCookie('token');
-    return res.redirect('/');
-  }
-  next();
-}
-
-// Apply after requireAuth or requirePageAuth; allowed roles are explicit.
-function requireRoles(...roles) {
-  if (!roles.length || roles.some((role) => !Object.values(ROLES).includes(role))) {
-    throw new Error('requireRoles needs valid role names.');
-  }
-  return (req, res, next) => {
-    if (!req.user) return res.status(401).json({ error: 'Not signed in.' });
-    if (!roles.includes(req.user.role)) {
-      return res.status(403).json({ error: 'You do not have access to this resource.' });
-    }
-    next();
-  };
-}
 function requirePermissions(...permissions) {
   const knownPermissions = new Set(Object.values(ROLE_PERMISSIONS).flat());
   if (!permissions.length || permissions.some((permission) => !knownPermissions.has(permission))) {
@@ -62,4 +39,4 @@ function requirePermissions(...permissions) {
   };
 }
 
-module.exports = { requireAuth, requirePageAuth, requireRoles, requirePermissions };
+module.exports = { requireAuth, requirePermissions };

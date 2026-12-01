@@ -5,5 +5,5 @@ module.exports = {
   JWT_SECRET: process.env.JWT_SECRET || 'dev-only-change-me',
   TOKEN_TTL: '1h',
   COOKIE_MAX_AGE: 60 * 60 * 1000,
-  PUBLIC_DIR: path.join(__dirname, '..', '..', 'frontend', 'public'),
+  PUBLIC_DIR: path.join(__dirname, '..', '..', 'frontend', 'dist'),
 };
