@@ -1,6 +1,10 @@
 import { useState, type FormEvent } from 'react';
 
-export function LoginPage() {
+interface LoginPageProps {
+  onForgotPassword?: () => void;
+}
+
+export function LoginPage({ onForgotPassword }: LoginPageProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -215,11 +219,15 @@ export function LoginPage() {
                 </label>
                 <button
                   type="button"
-                  onClick={() =>
-                    setStatusMessage(
-                      'Please contact your system administrator to reset your password.'
-                    )
-                  }
+                  onClick={() => {
+                    if (onForgotPassword) {
+                      onForgotPassword();
+                    } else {
+                      setStatusMessage(
+                        'Please contact your system administrator to reset your password.'
+                      );
+                    }
+                  }}
                   className="text-xs text-slate-400 hover:text-slate-200 transition cursor-pointer"
                 >
                   Forgot password?
