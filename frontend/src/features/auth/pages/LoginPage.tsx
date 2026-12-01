@@ -1,11 +1,9 @@
 import { useState, type FormEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ROUTES } from '../../../constants/routes';
 
-interface LoginPageProps {
-  onForgotPassword?: () => void;
-  onBackToHome?: () => void;
-}
-
-export function LoginPage({ onForgotPassword, onBackToHome }: LoginPageProps) {
+export function LoginPage() {
+  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -220,15 +218,7 @@ export function LoginPage({ onForgotPassword, onBackToHome }: LoginPageProps) {
                 </label>
                 <button
                   type="button"
-                  onClick={() => {
-                    if (onForgotPassword) {
-                      onForgotPassword();
-                    } else {
-                      setStatusMessage(
-                        'Please contact your system administrator to reset your password.'
-                      );
-                    }
-                  }}
+                  onClick={() => navigate(ROUTES.FORGOT_PASSWORD)}
                   className="text-xs text-slate-400 hover:text-slate-200 transition cursor-pointer"
                 >
                   Forgot password?
@@ -322,15 +312,13 @@ export function LoginPage({ onForgotPassword, onBackToHome }: LoginPageProps) {
           {/* Footer */}
           <footer className="border-t border-white/[0.06] pt-3.5 flex items-center justify-between text-[11px] text-slate-400">
             <span>Authorized personnel only • CrewX</span>
-            {onBackToHome && (
-              <button
-                type="button"
-                onClick={onBackToHome}
-                className="text-slate-300 hover:text-white transition cursor-pointer"
-              >
-                ← Back to Home
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => navigate(ROUTES.HOME)}
+              className="text-slate-300 hover:text-white transition cursor-pointer"
+            >
+              ← Back to Home
+            </button>
           </footer>
         </section>
       </div>

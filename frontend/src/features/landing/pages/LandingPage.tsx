@@ -1,9 +1,6 @@
 import { useState } from 'react';
-
-interface LandingPageProps {
-  onSignIn: () => void;
-  onForgotPassword: () => void;
-}
+import { useNavigate } from 'react-router-dom';
+import { ROUTES } from '../../../constants/routes';
 
 type RosterFilter = 'all' | 'active' | 'standby';
 
@@ -76,9 +73,13 @@ const ROSTER_ENTRIES: RosterEntry[] = [
   },
 ];
 
-export function LandingPage({ onSignIn, onForgotPassword }: LandingPageProps) {
+export function LandingPage() {
+  const navigate = useNavigate();
   const [filter, setFilter] = useState<RosterFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
+
+  const onSignIn = () => navigate(ROUTES.LOGIN);
+  const onForgotPassword = () => navigate(ROUTES.FORGOT_PASSWORD);
 
   const filteredRoster = ROSTER_ENTRIES.filter((entry) => {
     const matchesFilter = filter === 'all' || entry.category === filter;
