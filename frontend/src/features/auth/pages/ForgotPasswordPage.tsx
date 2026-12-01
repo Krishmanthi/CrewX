@@ -225,7 +225,6 @@ export function ForgotPasswordPage() {
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#dfc090] py-2.5 text-sm font-semibold text-[#0b1120] shadow-lg shadow-[#dfc090]/10 hover:bg-[#e8cca0] active:scale-[0.99] transition cursor-pointer"
             >
               Send Recovery Instructions
-              <span aria-hidden="true">→</span>
             </button>
 
             <div className="text-center pt-1">
@@ -234,7 +233,6 @@ export function ForgotPasswordPage() {
                 onClick={() => navigate(ROUTES.LOGIN)}
                 className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer"
               >
-                <span aria-hidden="true">←</span>
                 Back to Sign In
               </button>
             </div>

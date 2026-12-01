@@ -109,7 +109,7 @@ export function LoginPage() {
                   </div>
                 </div>
                 <span className="shrink-0 rounded-md border border-indigo-400/25 bg-[#1a2540] px-2 py-1 text-[10px] font-medium text-slate-200">
-                  Mon–Wed • Primary
+                  Mon-Wed • Primary
                 </span>
               </div>
 
@@ -128,7 +128,7 @@ export function LoginPage() {
                   </div>
                 </div>
                 <span className="shrink-0 rounded-md border border-amber-500/25 bg-[#221f1c] px-2 py-1 text-[10px] font-medium text-[#e4c698]">
-                  Thu–Fri • Standby
+                  Thu-Fri • Standby
                 </span>
               </div>
             </div>
@@ -305,7 +305,6 @@ export function LoginPage() {
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#dfc090] py-2.5 text-sm font-semibold text-[#0b1120] shadow-lg shadow-[#dfc090]/10 hover:bg-[#e8cca0] active:scale-[0.99] transition cursor-pointer"
             >
               Sign In
-              <span aria-hidden="true">→</span>
             </button>
           </form>
 
@@ -317,7 +316,7 @@ export function LoginPage() {
               onClick={() => navigate(ROUTES.HOME)}
               className="text-slate-300 hover:text-white transition cursor-pointer"
             >
-              ← Back to Home
+              Back to Home
             </button>
           </footer>
         </section>
