@@ -1,11 +1,10 @@
 const express = require('express');
 const path = require('path');
 const { PUBLIC_DIR } = require('../config');
-const { requirePageAuth, requireRoles } = require('../middleware/auth');
-const { ROLES } = require('../roles');
 const router = express.Router();
 
-router.get(['/dashboard', '/dashboard.html'], requirePageAuth, requireRoles(...Object.values(ROLES)), (req, res) => {
-  res.sendFile(path.join(PUBLIC_DIR, 'dashboard.html'));
+// React routes share the app shell; protected data is guarded by the API.
+router.get(['/', '/login', '/forgot-password', '/dashboard'], (req, res) => {
+  res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
 });
 module.exports = router;

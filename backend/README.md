@@ -1,24 +1,19 @@
 # CrewX Backend
 
-Node.js and Express application with cookie-based JWT authentication.
+Node.js and Express APIs with HTTP-only cookie JWT authentication.
 
-- `src/server.js`: server entry point and route registration.
-- `src/config.js`: runtime settings and the path to `../frontend/public`.
-- `src/routes/`: authentication APIs and protected page routes.
-- `src/middleware/`: authentication and permission guards.
-- `src/roles.js`: role and permission definitions.
-- `src/data/users.js`: in-memory demo accounts.
+- `src/server.js`: API registration and built frontend serving.
+- `src/config.js`: port, token settings, and frontend build path.
+- `src/routes/auth.js`: login, logout, and current user APIs.
+- `src/routes/pages.js`: React app shell for frontend routes.
+- `src/middleware/auth.js`: server-side authentication and permission checks.
+- `src/roles.js`: role definitions.
+- `src/data/users.js`: in-memory demo users.
 
-## Run
+Run `npm ci` and `npm run dev` here to start the API on port 5001.
+During development, run Vite separately and open http://localhost:5173.
+To serve both applications from Express, build the frontend first, then run
+`npm start`.
 
-From this directory:
-
-```sh
-npm ci
-npm run dev
-```
-
-Use `npm start` to run without file watching. The backend serves the frontend
-at http://localhost:5001 by default. No separate frontend server is required.
-
-See [access control](../docs/access-control.md) for demo accounts and permissions.
+See the [project README](../README.md) for configuration, API contracts, and demo
+accounts, and [access control](../docs/access-control.md) for authorization rules.

@@ -31,7 +31,7 @@ router.post('/login', async (req, res) => {
     httpOnly: true,
     sameSite: 'strict',
     secure: process.env.NODE_ENV === 'production',
-    maxAge: COOKIE_MAX_AGE,
+    ...(req.body.rememberDevice === false ? {} : { maxAge: COOKIE_MAX_AGE }),
   });
   res.json({ message: 'Signed in.', user: {
     name: user.name, email: user.email, role: user.role,

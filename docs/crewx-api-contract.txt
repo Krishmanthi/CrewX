@@ -1,0 +1,159 @@
+Extracted reference text from crewx-api-contract.pdf. The original PDF is authoritative; wrapped endpoint names have been joined.
+
+PAGE 1
+CrewX — Frontend & Backend API Contract
+Agreed endpoints, request/response formats, and backend requirements for parallel frontend & backend development.
+1. General Conventions & Backend Setup Needed
+Base URL: Local: http://localhost:5001/api | Production: deployed backend URL /api.
+Authentication: Uses existing httpOnly JWT cookie (token) with credentials: 'include' on frontend requests.
+CORS Requirement: Enable CORS on Express with credentials: true allowing http://localhost:5173 (dev) and
+the Vercel frontend URL (prod).
+Standard Error Format: All 4xx/5xx errors should return { "error": "Human-readable message" } (matching
+auth.js).
+Standard List Pagination: Paginated lists should return { "data": [...], "total": number, "page": number,
+"limit": number }.
+2. Authentication & Profile (/login, /forgot-password, /my/profile)
+Method Endpoint Access Request & Response Contract
+POST /api/login
+Built
+Public Body: { email, password }
+200: Sets httpOnly cookie; returns { message, user: { name,
+email, role, permissions } }
+POST /api/logout
+Built
+Public 200: Clears token cookie; returns { message: "Signed out." }
+GET /api/me
+Built
+Authenticated 200: { name, email, role, permissions, expiresAt } | 401:
+Unauthenticated
+POST /api/forgot-password
+Needed
+Public Body: { email }
+200: { message: "If registered, recovery instructions have
+been sent." }
+POST /api/reset-password
+Needed
+Public (Token) Body: { token, newPassword }
+200: { message: "Password updated." } | 400: Invalid/expired
+token
+PATCH /api/me/password
+Needed
+Authenticated Body: { currentPassword, newPassword }
+200: { message: "Password changed." }
+3. User & Employee Management (/admin/users, /hr/employees)
+Method Endpoint Access Request & Response Contract
+GET /api/users
+Needed
+Administrator Query: ?role=&search=&page=&limit=
+200: { data: [{ id, name, email, role, status }], total,
+page, limit }
+POST /api/users
+Needed
+Administrator Body: { name, email, password, role }
+201: { user: { id, name, email, role, status } }
+PATCH /api/users/:id
+Needed
+Administrator Body: { role?, status? } (active / disabled)
+200: { user }
+GET /api/employees
+Needed
+All Roles (Search) /
+HR
+Query: ?search=&department=&status=&page=&limit=
+200: { data: [{ id, empCode, name, email, roleTitle,
+department, status }], total, page, limit }
+GET /api/employees/:id
+Needed
+HR / Manager 200: { id, empCode, name, email, phone, roleTitle,
+department, joinedDate, status }
+
+PAGE 2
+Method Endpoint Access Request & Response Contract
+POST /api/employees
+Needed
+HR Body: { empCode, name, email, phone?, roleTitle,
+department }
+201: { employee }
+PATCH /api/employees/:id
+Needed
+HR Body: Partial employee fields
+200: { employee }
+4. Availability & Smart Scheduling (/availability, /scheduling, /my/roster)
+Method Endpoint Access Request & Response Contract
+GET /api/availability
+Needed
+HR / Manager /
+Self
+Query: ?week=2026-W45&employeeId=
+200: { data: [{ employeeId, name, days: { mon, tue, wed,
+thu, fri, sat, sun } }] }
+PUT /api/availability
+Needed
+Employee (Own) /
+HR
+Body: { week, days: { mon, tue, wed, thu, fri, sat, sun }
+} ("available" | "unavailable" | "standby")
+200: { message, availability }
+GET /api/schedules
+Needed
+Manager / HR Query: ?week=2026-W45&department=&status=
+200: { week, status: "draft"|"published", adherence,
+conflicts, shifts: [{ id, employeeId, employeeName,
+roleTitle, day, shiftType, startTime, endTime }] }
+GET /api/my/roster
+Needed
+Employee (Own) Query: ?week=2026-W45
+200: { week, shifts: [{ id, day, date, shiftType,
+startTime, endTime, location }] }
+POST /api/schedules/generate
+Needed
+Manager Body: { week, department? }
+201: Generates draft roster & returns { scheduleId, week,
+shifts, conflicts }
+PATCH /api/schedules/:id
+Needed
+Manager Body: { employeeId, day, shiftType, startTime, endTime }
+200: { shift, conflicts }
+PATCH /api/schedules/:id/publish
+Needed
+Manager 200: { message: "Roster published.", status: "published" }
+5. Leave Management, Dashboards & Notifications (/leave, /dashboard, /notifications)
+Method Endpoint Access Request & Response Contract
+GET /api/leave
+Needed
+Manager / HR Query: ?status=pending|approved|rejected
+200: { data: [{ id, employeeId, employeeName, type,
+startDate, endDate, reason, status, createdAt }] }
+GET /api/my/leave
+Needed
+Employee (Own) 200: { data: [{ id, type, startDate, endDate, reason,
+status, reviewerComment, createdAt }] }
+POST /api/leave
+Needed
+Employee Body: { type, startDate, endDate, reason }
+201: { leaveRequest }
+PATCH /api/leave/:id/review
+Needed
+Manager / HR Body: { status: "approved" | "rejected", comment? }
+200: { leaveRequest }
+GET /api/dashboard
+Needed
+Authenticated 200: Role-scoped summary metrics (e.g. { totalEmployees,
+activeShifts, pendingLeaves, rosterAdherence })
+GET /api/reports
+Needed
+HR / Manager Query: ?from=&to=&department=
+200: { adherenceRate, overtimeHours, leaveSummary,
+coverageByDept }
+
+PAGE 3
+Method Endpoint Access Request & Response Contract
+GET /api/notifications
+Needed
+Authenticated 200: { data: [{ id, title, message, type, read, createdAt
+}] }
+PATCH /api/notifications/:id/read
+Needed
+Authenticated
+(Own)
+200: { id, read: true }
