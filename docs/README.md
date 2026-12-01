@@ -16,3 +16,5 @@ Responsible: System Analyst, System Designer, and Project Team
 
 - [Role-based access control and demo accounts](access-control.md)
 - [Project structure and setup](../README.md)
+
+- [Agreed frontend/backend API contract](crewx-api-contract.pdf) ([searchable text](crewx-api-contract.txt))

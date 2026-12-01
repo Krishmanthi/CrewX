@@ -108,3 +108,14 @@ npm --prefix frontend run build
 - [Frontend](frontend/README.md)
 - [Database](database/README.md)
 - [Documentation](docs/README.md)
+
+## API contract
+
+The agreed frontend/backend API reference is [the API contract](docs/crewx-api-contract.pdf)
+([searchable text](docs/crewx-api-contract.txt)). Use it when implementing future
+API integrations. It specifies target behavior, including endpoints marked Needed;
+its presence does not mean those endpoints are implemented.
+
+The contract calls for credentialed CORS for separate frontend origins. The current
+implementation uses a Vite proxy during development and same-origin serving for
+production; separate-origin deployment still needs configuration.
