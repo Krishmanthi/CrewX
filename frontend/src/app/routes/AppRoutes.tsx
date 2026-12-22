@@ -4,7 +4,10 @@ import { LandingPage } from '../../features/landing/pages/LandingPage';
 import { LoginPage } from '../../features/auth/pages/LoginPage';
 import { ForgotPasswordPage } from '../../features/auth/pages/ForgotPasswordPage';
 import { DashboardPage } from '../../features/dashboard/pages/DashboardPage';
+import { EmployeesPage } from '../../features/employees/pages/EmployeesPage';
+import { UsersPage } from '../../features/users/pages/UsersPage';
 import { ProtectedRoute } from './ProtectedRoute';
+import { RoleGuard } from './RoleGuard';
 
 export function AppRoutes() {
   return (
@@ -15,6 +18,26 @@ export function AppRoutes() {
         element={
           <ProtectedRoute>
             <DashboardPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path={ROUTES.EMPLOYEES}
+        element={
+          <ProtectedRoute>
+            <RoleGuard allowedRoles={['Administrator', 'HR', 'Manager']}>
+              <EmployeesPage />
+            </RoleGuard>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path={ROUTES.USERS}
+        element={
+          <ProtectedRoute>
+            <RoleGuard allowedRoles={['Administrator']}>
+              <UsersPage />
+            </RoleGuard>
           </ProtectedRoute>
         }
       />

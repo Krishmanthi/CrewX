@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   DashboardLayout,
   type NavSection,
 } from '../../../components/layout/DashboardLayout';
+import { ROUTES } from '../../../constants/routes';
 import type { User } from '../../../types/auth';
 
 interface AdminDashboardViewProps {
@@ -161,8 +163,17 @@ export function AdminDashboardView({
   const [newEmail, setNewEmail] = useState('');
   const [newRole, setNewRole] = useState('Employee');
 
+  const navigate = useNavigate();
   const displayName = user?.name || 'Marcus Vance';
   const displayRole = user?.role || 'Administrator';
+
+  function handleSelectNav(label: string) {
+    if (label === 'Employee Management') {
+      navigate(ROUTES.EMPLOYEES);
+      return;
+    }
+    setActiveNav(label);
+  }
 
   function handleCreateUser(e: FormEvent) {
     e.preventDefault();
@@ -229,7 +240,7 @@ export function AdminDashboardView({
       breadcrumbPage="Administrator Dashboard"
       navSections={NAV_SECTIONS}
       activeNav={activeNav}
-      onSelectNav={setActiveNav}
+      onSelectNav={handleSelectNav}
       searchPlaceholder="Search staff, accounts, roles..."
       searchQuery={searchQuery}
       onSearchChange={setSearchQuery}
@@ -252,7 +263,7 @@ export function AdminDashboardView({
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={() => setSearchQuery('')}
+            onClick={() => navigate(ROUTES.USERS)}
             className="rounded-xl border border-white/10 bg-[#111b30] px-4 py-2 text-xs font-medium text-slate-200 hover:border-white/25 transition cursor-pointer"
           >
             View User Accounts
@@ -365,7 +376,7 @@ export function AdminDashboardView({
               </div>
               <button
                 type="button"
-                onClick={() => setSearchQuery('')}
+                onClick={() => navigate(ROUTES.USERS)}
                 className="text-xs font-medium text-[#e4c698] hover:text-[#f2d9b3] transition cursor-pointer"
               >
                 View All Users
