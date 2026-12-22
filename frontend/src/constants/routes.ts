@@ -7,4 +7,5 @@ export const ROUTES = {
   USERS: '/admin/users',
   AVAILABILITY: '/availability',
   LEAVE: '/leave',
+  SCHEDULING: '/scheduling',
 } as const;
