@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   DashboardLayout,
   type NavSection,
 } from '../../../components/layout/DashboardLayout';
+import { ROUTES } from '../../../constants/routes';
 import type { User } from '../../../types/auth';
 
 interface ManagerDashboardViewProps {
@@ -169,8 +171,21 @@ export function ManagerDashboardView({
   const [genCycle, setGenCycle] = useState('2025-W46');
   const [genMinStaff, setGenMinStaff] = useState('4');
 
+  const navigate = useNavigate();
   const displayName = user?.name || 'Sarah Jenkins';
   const displayRole = user?.role || 'Manager';
+
+  function handleSelectNav(label: string) {
+    if (label === 'Leave Approvals') {
+      navigate(ROUTES.LEAVE);
+      return;
+    }
+    if (label === 'Team Availability') {
+      navigate(ROUTES.AVAILABILITY);
+      return;
+    }
+    setActiveNav(label);
+  }
 
   const filteredShifts = shifts.filter((row) => {
     const q = searchQuery.trim().toLowerCase();
@@ -267,7 +282,7 @@ export function ManagerDashboardView({
       breadcrumbPage="Manager Dashboard"
       navSections={NAV_SECTIONS}
       activeNav={activeNav}
-      onSelectNav={setActiveNav}
+      onSelectNav={handleSelectNav}
       searchPlaceholder="Search team, shifts, conflicts..."
       searchQuery={searchQuery}
       onSearchChange={setSearchQuery}

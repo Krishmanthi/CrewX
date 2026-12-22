@@ -172,6 +172,10 @@ export function AdminDashboardView({
       navigate(ROUTES.EMPLOYEES);
       return;
     }
+    if (label === 'Availability & Leave') {
+      navigate(ROUTES.AVAILABILITY);
+      return;
+    }
     setActiveNav(label);
   }
 

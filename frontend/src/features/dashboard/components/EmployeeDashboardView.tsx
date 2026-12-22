@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   DashboardLayout,
   type NavSection,
 } from '../../../components/layout/DashboardLayout';
+import { ROUTES } from '../../../constants/routes';
 import type { User } from '../../../types/auth';
 
 interface EmployeeDashboardViewProps {
@@ -152,9 +154,22 @@ export function EmployeeDashboardView({
   const [leaveEnd, setLeaveEnd] = useState('');
   const [leaveReason, setLeaveReason] = useState('');
 
+  const navigate = useNavigate();
   const displayName = user?.name || 'Alex Mercer';
   const firstName = displayName.split(/\s+/)[0] || displayName;
   const displayRole = user?.role || 'Operations Specialist';
+
+  function handleSelectNav(label: string) {
+    if (label === 'My Availability') {
+      navigate(ROUTES.AVAILABILITY);
+      return;
+    }
+    if (label === 'My Leave Requests') {
+      navigate(ROUTES.LEAVE);
+      return;
+    }
+    setActiveNav(label);
+  }
 
   const filteredShifts = UPCOMING_SHIFTS.filter((shift) => {
     const q = searchQuery.trim().toLowerCase();
@@ -212,7 +227,7 @@ export function EmployeeDashboardView({
       breadcrumbPage="Dashboard"
       navSections={EMPLOYEE_NAV_SECTIONS}
       activeNav={activeNav}
-      onSelectNav={setActiveNav}
+      onSelectNav={handleSelectNav}
       searchPlaceholder="Search shifts, roster, requests..."
       searchQuery={searchQuery}
       onSearchChange={setSearchQuery}
@@ -254,7 +269,7 @@ export function EmployeeDashboardView({
               </button>
               <button
                 type="button"
-                onClick={() => setActiveNav('My Availability')}
+                onClick={() => navigate(ROUTES.AVAILABILITY)}
                 className="rounded-xl border border-white/10 bg-[#111b30] px-4 py-2 text-xs font-medium text-slate-200 hover:border-white/25 transition cursor-pointer"
               >
                 Update Availability
