@@ -305,6 +305,10 @@ export function HrDashboardView({
       navigate(ROUTES.SCHEDULING);
       return;
     }
+    if (label === 'Notifications') {
+      navigate(ROUTES.NOTIFICATIONS);
+      return;
+    }
     setActiveNav(label);
   }
 

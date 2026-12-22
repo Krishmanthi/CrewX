@@ -9,6 +9,8 @@ import { UsersPage } from '../../features/users/pages/UsersPage';
 import { AvailabilityPage } from '../../features/availability/pages/AvailabilityPage';
 import { LeavePage } from '../../features/leave/pages/LeavePage';
 import { SchedulingPage } from '../../features/scheduling/pages/SchedulingPage';
+import { MyRosterPage } from '../../features/scheduling/pages/MyRosterPage';
+import { NotificationsPage } from '../../features/notifications/pages/NotificationsPage';
 import { ProtectedRoute } from './ProtectedRoute';
 import { RoleGuard } from './RoleGuard';
 
@@ -67,6 +69,22 @@ export function AppRoutes() {
             <RoleGuard allowedRoles={['Administrator', 'HR', 'Manager']}>
               <SchedulingPage />
             </RoleGuard>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path={ROUTES.MY_ROSTER}
+        element={
+          <ProtectedRoute>
+            <MyRosterPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path={ROUTES.NOTIFICATIONS}
+        element={
+          <ProtectedRoute>
+            <NotificationsPage />
           </ProtectedRoute>
         }
       />

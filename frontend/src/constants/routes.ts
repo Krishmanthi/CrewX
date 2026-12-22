@@ -8,4 +8,6 @@ export const ROUTES = {
   AVAILABILITY: '/availability',
   LEAVE: '/leave',
   SCHEDULING: '/scheduling',
+  MY_ROSTER: '/my/roster',
+  NOTIFICATIONS: '/notifications',
 } as const;
