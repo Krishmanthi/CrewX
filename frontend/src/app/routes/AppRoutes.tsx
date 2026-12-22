@@ -6,6 +6,8 @@ import { ForgotPasswordPage } from '../../features/auth/pages/ForgotPasswordPage
 import { DashboardPage } from '../../features/dashboard/pages/DashboardPage';
 import { EmployeesPage } from '../../features/employees/pages/EmployeesPage';
 import { UsersPage } from '../../features/users/pages/UsersPage';
+import { AvailabilityPage } from '../../features/availability/pages/AvailabilityPage';
+import { LeavePage } from '../../features/leave/pages/LeavePage';
 import { ProtectedRoute } from './ProtectedRoute';
 import { RoleGuard } from './RoleGuard';
 
@@ -38,6 +40,22 @@ export function AppRoutes() {
             <RoleGuard allowedRoles={['Administrator']}>
               <UsersPage />
             </RoleGuard>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path={ROUTES.AVAILABILITY}
+        element={
+          <ProtectedRoute>
+            <AvailabilityPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path={ROUTES.LEAVE}
+        element={
+          <ProtectedRoute>
+            <LeavePage />
           </ProtectedRoute>
         }
       />

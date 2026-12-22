@@ -5,4 +5,6 @@ export const ROUTES = {
   FORGOT_PASSWORD: '/forgot-password',
   EMPLOYEES: '/employees',
   USERS: '/admin/users',
+  AVAILABILITY: '/availability',
+  LEAVE: '/leave',
 } as const;

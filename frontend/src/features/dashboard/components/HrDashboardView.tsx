@@ -293,6 +293,14 @@ export function HrDashboardView({
       navigate(ROUTES.EMPLOYEES);
       return;
     }
+    if (label === 'Availability & Leave') {
+      navigate(ROUTES.AVAILABILITY);
+      return;
+    }
+    if (label === 'Leave Management') {
+      navigate(ROUTES.LEAVE);
+      return;
+    }
     setActiveNav(label);
   }
 
@@ -338,7 +346,7 @@ export function HrDashboardView({
               </button>
               <button
                 type="button"
-                onClick={() => setActiveNav('Leave Management')}
+                onClick={() => navigate(ROUTES.LEAVE)}
                 className="rounded-xl border border-white/10 bg-[#111b30] px-4 py-2 text-xs font-medium text-slate-200 hover:border-white/25 transition cursor-pointer"
               >
                 Manage Leave Requests
