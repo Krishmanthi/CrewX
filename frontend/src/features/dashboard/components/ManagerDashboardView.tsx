@@ -184,6 +184,10 @@ export function ManagerDashboardView({
       navigate(ROUTES.AVAILABILITY);
       return;
     }
+    if (label === 'Smart Scheduling' || label === 'Team Roster') {
+      navigate(ROUTES.SCHEDULING);
+      return;
+    }
     setActiveNav(label);
   }
 

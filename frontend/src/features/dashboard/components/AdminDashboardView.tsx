@@ -176,6 +176,10 @@ export function AdminDashboardView({
       navigate(ROUTES.AVAILABILITY);
       return;
     }
+    if (label === 'Smart Scheduling' || label === 'Roster Management') {
+      navigate(ROUTES.SCHEDULING);
+      return;
+    }
     setActiveNav(label);
   }
 

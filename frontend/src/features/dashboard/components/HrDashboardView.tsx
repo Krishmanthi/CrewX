@@ -301,6 +301,10 @@ export function HrDashboardView({
       navigate(ROUTES.LEAVE);
       return;
     }
+    if (label === 'Smart Scheduling') {
+      navigate(ROUTES.SCHEDULING);
+      return;
+    }
     setActiveNav(label);
   }
 
