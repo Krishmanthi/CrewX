@@ -1,10 +1,11 @@
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { authApi } from '../../../lib/api';
+import { useAuth } from '../../../hooks/useAuth';
 import { ROUTES } from '../../../constants/routes';
 
 export function LoginPage() {
   const navigate = useNavigate();
+  const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -23,7 +24,7 @@ export function LoginPage() {
     setIsSubmitting(true);
     setStatusMessage(null);
     try {
-      await authApi.login(email.trim(), password, rememberDevice);
+      await login(email.trim(), password, rememberDevice);
       navigate(ROUTES.DASHBOARD, { replace: true });
     } catch (err) {
       setStatusMessage(err instanceof Error ? err.message : 'Unable to sign in.');
