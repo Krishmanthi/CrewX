@@ -160,12 +160,20 @@ export function EmployeeDashboardView({
   const displayRole = user?.role || 'Operations Specialist';
 
   function handleSelectNav(label: string) {
+    if (label === 'My Roster') {
+      navigate(ROUTES.MY_ROSTER);
+      return;
+    }
     if (label === 'My Availability') {
       navigate(ROUTES.AVAILABILITY);
       return;
     }
     if (label === 'My Leave Requests') {
       navigate(ROUTES.LEAVE);
+      return;
+    }
+    if (label === 'Notifications') {
+      navigate(ROUTES.NOTIFICATIONS);
       return;
     }
     setActiveNav(label);
@@ -262,7 +270,7 @@ export function EmployeeDashboardView({
               </button>
               <button
                 type="button"
-                onClick={() => setActiveNav('My Roster')}
+                onClick={() => navigate(ROUTES.MY_ROSTER)}
                 className="rounded-xl border border-white/10 bg-[#111b30] px-4 py-2 text-xs font-medium text-slate-200 hover:border-white/25 transition cursor-pointer"
               >
                 View My Roster
