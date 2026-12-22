@@ -145,6 +145,7 @@ const NAV_SECTIONS: NavSection[] = [
     items: [
       { label: 'Notifications', badge: '3' },
       { label: 'Coverage Reports' },
+      { label: 'My Profile' },
     ],
   },
 ];
@@ -190,6 +191,14 @@ export function ManagerDashboardView({
     }
     if (label === 'Notifications') {
       navigate(ROUTES.NOTIFICATIONS);
+      return;
+    }
+    if (label === 'Coverage Reports') {
+      navigate(ROUTES.REPORTS);
+      return;
+    }
+    if (label === 'My Profile') {
+      navigate(ROUTES.PROFILE);
       return;
     }
     setActiveNav(label);

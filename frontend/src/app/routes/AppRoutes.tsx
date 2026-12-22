@@ -3,6 +3,7 @@ import { ROUTES } from '../../constants/routes';
 import { LandingPage } from '../../features/landing/pages/LandingPage';
 import { LoginPage } from '../../features/auth/pages/LoginPage';
 import { ForgotPasswordPage } from '../../features/auth/pages/ForgotPasswordPage';
+import { ProfilePage } from '../../features/auth/pages/ProfilePage';
 import { DashboardPage } from '../../features/dashboard/pages/DashboardPage';
 import { EmployeesPage } from '../../features/employees/pages/EmployeesPage';
 import { UsersPage } from '../../features/users/pages/UsersPage';
@@ -11,6 +12,7 @@ import { LeavePage } from '../../features/leave/pages/LeavePage';
 import { SchedulingPage } from '../../features/scheduling/pages/SchedulingPage';
 import { MyRosterPage } from '../../features/scheduling/pages/MyRosterPage';
 import { NotificationsPage } from '../../features/notifications/pages/NotificationsPage';
+import { ReportsPage } from '../../features/reports/pages/ReportsPage';
 import { ProtectedRoute } from './ProtectedRoute';
 import { RoleGuard } from './RoleGuard';
 
@@ -85,6 +87,24 @@ export function AppRoutes() {
         element={
           <ProtectedRoute>
             <NotificationsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path={ROUTES.REPORTS}
+        element={
+          <ProtectedRoute>
+            <RoleGuard allowedRoles={['Administrator', 'HR', 'Manager']}>
+              <ReportsPage />
+            </RoleGuard>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path={ROUTES.PROFILE}
+        element={
+          <ProtectedRoute>
+            <ProfilePage />
           </ProtectedRoute>
         }
       />

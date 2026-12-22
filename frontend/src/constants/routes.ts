@@ -10,4 +10,6 @@ export const ROUTES = {
   SCHEDULING: '/scheduling',
   MY_ROSTER: '/my/roster',
   NOTIFICATIONS: '/notifications',
+  REPORTS: '/reports',
+  PROFILE: '/profile',
 } as const;

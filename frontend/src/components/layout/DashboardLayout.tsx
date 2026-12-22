@@ -1,4 +1,6 @@
 import { useState, type ReactNode } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ROUTES } from '../../constants/routes';
 
 export interface NavItem {
   label: string;
@@ -45,6 +47,7 @@ export function DashboardLayout({
   onSignOut,
   children,
 }: DashboardLayoutProps) {
+  const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const displayInitials = displayName
@@ -226,7 +229,12 @@ export function DashboardLayout({
               Sync: Active
             </div>
 
-            <div className="flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-[#0d1424] px-3 py-1.5">
+            <button
+              type="button"
+              onClick={() => navigate(ROUTES.PROFILE)}
+              title="View My Profile"
+              className="flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-[#0d1424] px-3 py-1.5 text-left hover:border-[#dfc090]/40 transition cursor-pointer"
+            >
               <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#1c263b] text-[11px] font-semibold text-[#e4c698]">
                 {displayInitials}
               </div>
@@ -236,7 +244,7 @@ export function DashboardLayout({
                 </p>
                 <p className="text-[10px] text-slate-400">{displayRole}</p>
               </div>
-            </div>
+            </button>
           </div>
         </header>
 
