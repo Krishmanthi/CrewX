@@ -4,6 +4,7 @@ import { ROUTES } from '../../../constants/routes';
 import { ApiError, authApi, type User } from '../../../lib/api';
 import { AdminDashboardView } from '../components/AdminDashboardView';
 import { EmployeeDashboardView } from '../components/EmployeeDashboardView';
+import { HrDashboardView } from '../components/HrDashboardView';
 
 export function DashboardPage() {
   const navigate = useNavigate();
@@ -75,6 +76,17 @@ export function DashboardPage() {
   if (user?.role === 'Employee') {
     return (
       <EmployeeDashboardView
+        user={user}
+        offlineNotice={offlineNotice}
+        signingOut={signingOut}
+        onSignOut={handleSignOut}
+      />
+    );
+  }
+
+  if (user?.role === 'HR') {
+    return (
+      <HrDashboardView
         user={user}
         offlineNotice={offlineNotice}
         signingOut={signingOut}
