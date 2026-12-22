@@ -140,7 +140,7 @@ const NAV_SECTIONS: NavSection[] = [
     items: [
       { label: 'Notifications', badge: '4' },
       { label: 'Reports & Analytics' },
-      { label: 'System Settings' },
+      { label: 'My Profile' },
     ],
   },
 ];
@@ -182,6 +182,14 @@ export function AdminDashboardView({
     }
     if (label === 'Notifications') {
       navigate(ROUTES.NOTIFICATIONS);
+      return;
+    }
+    if (label === 'Reports & Analytics') {
+      navigate(ROUTES.REPORTS);
+      return;
+    }
+    if (label === 'System Settings' || label === 'My Profile') {
+      navigate(ROUTES.PROFILE);
       return;
     }
     setActiveNav(label);

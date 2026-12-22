@@ -176,6 +176,10 @@ export function EmployeeDashboardView({
       navigate(ROUTES.NOTIFICATIONS);
       return;
     }
+    if (label === 'My Profile') {
+      navigate(ROUTES.PROFILE);
+      return;
+    }
     setActiveNav(label);
   }
 
