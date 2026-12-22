@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   DashboardLayout,
   type NavSection,
 } from '../../../components/layout/DashboardLayout';
+import { ROUTES } from '../../../constants/routes';
 import type { User } from '../../../types/auth';
 
 interface HrDashboardViewProps {
@@ -283,7 +285,16 @@ export function HrDashboardView({
     ]);
   }
 
+  const navigate = useNavigate();
   const totalEmployees = employees.length + 123;
+
+  function handleSelectNav(label: string) {
+    if (label === 'Employee Management') {
+      navigate(ROUTES.EMPLOYEES);
+      return;
+    }
+    setActiveNav(label);
+  }
 
   return (
     <DashboardLayout
@@ -292,7 +303,7 @@ export function HrDashboardView({
       breadcrumbPage="HR Dashboard"
       navSections={HR_NAV_SECTIONS}
       activeNav={activeNav}
-      onSelectNav={setActiveNav}
+      onSelectNav={handleSelectNav}
       searchPlaceholder="Search staff, ID, department..."
       searchQuery={searchQuery}
       onSearchChange={setSearchQuery}
@@ -320,7 +331,7 @@ export function HrDashboardView({
             <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
-                onClick={() => setSearchQuery('')}
+                onClick={() => navigate(ROUTES.EMPLOYEES)}
                 className="rounded-xl border border-white/10 bg-[#111b30] px-4 py-2 text-xs font-medium text-slate-200 hover:border-white/25 transition cursor-pointer"
               >
                 View Directory
